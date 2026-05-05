@@ -41,16 +41,32 @@ modelo <- lm(mates ~ hisei + status + meduc + peduc + genero + edad,
 
 summary(modelo)
 
+#El modelo es estadísticamente significativo (F = 779.9, p < 2.2e-16), pero el 
+#R² = 0.148 indica que estas 6 variables solo explican el 14.8% de la varianza 
+#en la puntuación de matemáticas. Es un ajuste modesto, lo cual es habitual en 
+#PISA, donde influyen muchos otros factores (calidad del centro, motivación, etc.).
+
 #5. Diagnóstico del modelo
 
 #Multicolinealidad
 vif(modelo)
 
+#el modelo tiene un problema leve-moderado de multicolinealidad localizado en status, 
+#lo que ayuda a explicar los signos negativos en meduc y peduc que aparecían en 
+#los coeficientes. El resto del modelo es estructuralmente limpio.
+
 #Homocedasticidad (Breusch-Pagan)
 bptest(modelo)
 
+#Con un p-valor tan extremadamente pequeño, se rechaza la hipótesis nula de 
+#homocedasticidad. Esto significa que los residuos del modelo no tienen varianza 
+#constante — hay heterocedasticidad significativa.
+
 # Autocorrelación (Durbin-Watson)
 dwtest(modelo)
+
+#No podemos realizar esta prueba, ya que, no aplicable la autocorrelación 
+#en regresión ponderada con datos transversales
 
 #Gráficos de diagnóstico
 par(mfrow = c(2, 2))
